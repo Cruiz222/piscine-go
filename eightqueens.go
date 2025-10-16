@@ -1,24 +1,25 @@
 package piscine
 
 func EightQueens() {
+	var result string
 	var board [8]int
-	solve(&board, 0)
+	solve(&board, 0, &result)
 }
 
-func solve(board *[8]int, col int) {
+func solve(board *[8]int, col int, result *string) {
 	if col == 8 {
-		// Print solution
+		// Build solution string
 		for i := 0; i < 8; i++ {
-			printDigit(board[i])
+			*result += string('0' + board[i])
 		}
-		printNewline()
+		*result += "\n"
 		return
 	}
 
 	for row := 1; row <= 8; row++ {
 		if isSafe(board, col, row) {
 			board[col] = row
-			solve(board, col+1)
+			solve(board, col+1, result)
 		}
 	}
 }
@@ -43,30 +44,4 @@ func isSafe(board *[8]int, col int, row int) bool {
 		}
 	}
 	return true
-}
-
-func printDigit(n int) {
-	// Convert digit to character and print using built-in print
-	switch n {
-	case 1:
-		print("1")
-	case 2:
-		print("2")
-	case 3:
-		print("3")
-	case 4:
-		print("4")
-	case 5:
-		print("5")
-	case 6:
-		print("6")
-	case 7:
-		print("7")
-	case 8:
-		print("8")
-	}
-}
-
-func printNewline() {
-	print("\n")
 }
