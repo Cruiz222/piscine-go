@@ -1,20 +1,19 @@
 package piscine
 
-var Solutions string
+var output string
 
 func EightQueens() {
-	Solutions = ""
+	output = ""
 	var board [8]int
 	solve(&board, 0)
 }
 
 func solve(board *[8]int, col int) {
 	if col == 8 {
-		// Build the solution string
 		for i := 0; i < 8; i++ {
-			Solutions += string(rune(board[i] + '0'))
+			output += string(rune(board[i] + '0'))
 		}
-		Solutions += "\n"
+		output += "\n"
 		return
 	}
 
