@@ -1,20 +1,20 @@
 package piscine
 
-import "fmt"
-
 func EightQueens() {
-	board := make([]int, 8)
-	solve(board, 0)
+	var board [8]int
+	solve(&board, 0)
 }
 
-func solve(board []int, col int) {
-	// Base case: all queens are placed
+func solve(board *[8]int, col int) {
 	if col == 8 {
-		printSolution(board)
+		// Print solution
+		for i := 0; i < 8; i++ {
+			printDigit(board[i])
+		}
+		printNewline()
 		return
 	}
 
-	// Try placing queen in each row of current column
 	for row := 1; row <= 8; row++ {
 		if isSafe(board, col, row) {
 			board[col] = row
@@ -23,31 +23,50 @@ func solve(board []int, col int) {
 	}
 }
 
-func isSafe(board []int, col int, row int) bool {
-	// Check if placing queen at (col, row) is safe
+func isSafe(board *[8]int, col int, row int) bool {
 	for i := 0; i < col; i++ {
 		// Check same row
 		if board[i] == row {
 			return false
 		}
 		// Check diagonals
-		if abs(board[i]-row) == abs(i-col) {
+		diff1 := board[i] - row
+		diff2 := i - col
+		if diff1 < 0 {
+			diff1 = -diff1
+		}
+		if diff2 < 0 {
+			diff2 = -diff2
+		}
+		if diff1 == diff2 {
 			return false
 		}
 	}
 	return true
 }
 
-func abs(x int) int {
-	if x < 0 {
-		return -x
+func printDigit(n int) {
+	// Convert digit to character and print using built-in print
+	switch n {
+	case 1:
+		print("1")
+	case 2:
+		print("2")
+	case 3:
+		print("3")
+	case 4:
+		print("4")
+	case 5:
+		print("5")
+	case 6:
+		print("6")
+	case 7:
+		print("7")
+	case 8:
+		print("8")
 	}
-	return x
 }
 
-func printSolution(board []int) {
-	for i := 0; i < 8; i++ {
-		fmt.Print(board[i])
-	}
-	fmt.Println()
+func printNewline() {
+	print("\n")
 }
