@@ -16,10 +16,11 @@ func main() {
 	points := &point{}
 	setPoint(points)
 
-	// Use a single string and loop through it
-	s := "x = 42, y = 21"
-	for _, c := range s {
-		z01.PrintRune(c)
+	// Use byte array instead of string literal
+	message := []byte{120, 32, 61, 32, 52, 50, 44, 32, 121, 32, 61, 32, 50, 49}
+
+	for i := 0; i < 14; i++ {
+		z01.PrintRune(rune(message[i]))
 	}
 	z01.PrintRune('\n')
 }
