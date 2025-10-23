@@ -16,11 +16,35 @@ func main() {
 	points := &point{}
 	setPoint(points)
 
-	// Use byte array instead of string literal
-	message := []byte{120, 32, 61, 32, 52, 50, 44, 32, 121, 32, 61, 32, 50, 49}
-
-	for i := 0; i < 14; i++ {
-		z01.PrintRune(rune(message[i]))
-	}
-	z01.PrintRune('\n')
+	var c rune
+	c = 120
+	z01.PrintRune(c)
+	c = 32
+	z01.PrintRune(c)
+	c = 61
+	z01.PrintRune(c)
+	c = 32
+	z01.PrintRune(c)
+	c = 52
+	z01.PrintRune(c)
+	c = 50
+	z01.PrintRune(c)
+	c = 44
+	z01.PrintRune(c)
+	c = 32
+	z01.PrintRune(c)
+	c = 121
+	z01.PrintRune(c)
+	c = 32
+	z01.PrintRune(c)
+	c = 61
+	z01.PrintRune(c)
+	c = 32
+	z01.PrintRune(c)
+	c = 50
+	z01.PrintRune(c)
+	c = 49
+	z01.PrintRune(c)
+	c = 10
+	z01.PrintRune(c)
 }
