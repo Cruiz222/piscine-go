@@ -16,20 +16,10 @@ func main() {
 	points := &point{}
 	setPoint(points)
 
-	// Print using only basic z01.PrintRune calls
-	z01.PrintRune(120) // 'x'
-	z01.PrintRune(32)  // ' '
-	z01.PrintRune(61)  // '='
-	z01.PrintRune(32)  // ' '
-	z01.PrintRune(52)  // '4'
-	z01.PrintRune(50)  // '2'
-	z01.PrintRune(44)  // ','
-	z01.PrintRune(32)  // ' '
-	z01.PrintRune(121) // 'y'
-	z01.PrintRune(32)  // ' '
-	z01.PrintRune(61)  // '='
-	z01.PrintRune(32)  // ' '
-	z01.PrintRune(50)  // '2'
-	z01.PrintRune(49)  // '1'
-	z01.PrintRune(10)  // '\n'
+	// Use a single string and loop through it
+	s := "x = 42, y = 21"
+	for _, c := range s {
+		z01.PrintRune(c)
+	}
+	z01.PrintRune('\n')
 }
