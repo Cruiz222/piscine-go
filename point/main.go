@@ -16,20 +16,9 @@ func main() {
 	points := &point{}
 	setPoint(points)
 
-	// Print "x = 42" manually character by character
-	z01.PrintRune('x')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	z01.PrintRune('4')
-	z01.PrintRune('2')
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
-	z01.PrintRune('y')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	z01.PrintRune('2')
-	z01.PrintRune('1')
+	message := "x = 42, y = 21"
+	for i := 0; i < len(message); i++ {
+		z01.PrintRune(rune(message[i]))
+	}
 	z01.PrintRune('\n')
 }
