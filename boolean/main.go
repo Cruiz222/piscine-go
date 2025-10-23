@@ -6,11 +6,6 @@ import (
 	"github.com/01-edu/z01"
 )
 
-const (
-	EvenMsg = "I have an even number of arguments"
-	OddMsg  = "I have an odd number of arguments"
-)
-
 func printStr(s string) {
 	for _, r := range s {
 		z01.PrintRune(r)
@@ -19,11 +14,23 @@ func printStr(s string) {
 }
 
 func isEven(nbr int) bool {
+	if even(nbr) {
+		return true
+	} else {
+		return false
+	}
+}
+
+func even(nbr int) bool {
 	return nbr%2 == 0
 }
 
 func main() {
-	if isEven(len(os.Args)) {
+	lengthOfArg := len(os.Args[1:])
+	EvenMsg := "I have an even number of arguments"
+	OddMsg := "I have an odd number of arguments"
+
+	if isEven(lengthOfArg) {
 		printStr(EvenMsg)
 	} else {
 		printStr(OddMsg)
