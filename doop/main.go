@@ -1,9 +1,6 @@
 package main
 
-import (
-	"fmt"
-	"os"
-)
+import "os"
 
 func main() {
 	// Check for exactly 3 arguments
@@ -36,36 +33,36 @@ func main() {
 		if overflow {
 			return
 		}
-		fmt.Println(result)
+		PrintNumber(result)
 	case "-":
 		result, overflow := sub64(a, b)
 		if overflow {
 			return
 		}
-		fmt.Println(result)
+		PrintNumber(result)
 	case "*":
 		result, overflow := mul64(a, b)
 		if overflow {
 			return
 		}
-		fmt.Println(result)
+		PrintNumber(result)
 	case "/":
 		if b == 0 {
-			fmt.Println("No division by 0")
+			os.Stdout.WriteString("No division by 0\n")
 			return
 		}
 		result, overflow := div64(a, b)
 		if overflow {
 			return
 		}
-		fmt.Println(result)
+		PrintNumber(result)
 	case "%":
 		if b == 0 {
-			fmt.Println("No modulo by 0")
+			os.Stdout.WriteString("No modulo by 0\n")
 			return
 		}
 		result := a % b
-		fmt.Println(result)
+		PrintNumber(result)
 	}
 }
 
@@ -113,6 +110,33 @@ func Atoi(s string) (int64, bool) {
 	return result, true
 }
 
+// PrintNumber prints an int64 number without using fmt
+func PrintNumber(n int64) {
+	if n == 0 {
+		os.Stdout.WriteString("0\n")
+		return
+	}
+
+	// Handle negative numbers
+	if n < 0 {
+		os.Stdout.WriteString("-")
+		n = -n
+	}
+
+	// Convert number to string in reverse order
+	var digits []byte
+	for n > 0 {
+		digits = append(digits, byte('0'+n%10))
+		n /= 10
+	}
+
+	// Print digits in correct order (reverse of what we collected)
+	for i := len(digits) - 1; i >= 0; i-- {
+		os.Stdout.Write([]byte{digits[i]})
+	}
+	os.Stdout.WriteString("\n")
+}
+
 // Safe addition with overflow checking
 func add64(a, b int64) (int64, bool) {
 	if b > 0 {
@@ -157,7 +181,7 @@ func mul64(a, b int64) (int64, bool) {
 	return result, false
 }
 
-// Safe division with overflow checking (division rarely overflows except special cases)
+// Safe division with overflow checking
 func div64(a, b int64) (int64, bool) {
 	if a == -1<<63 && b == -1 {
 		return 0, true // Special case: min / -1 overflows
