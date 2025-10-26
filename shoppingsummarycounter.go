@@ -13,13 +13,11 @@ func ShoppingSummaryCounter(str string) map[string]int {
 
 		if char != ' ' {
 			word += string(char)
-		} else if word != "" {
-			if _, exists := result[word]; exists {
+		} else {
+			if word != "" {
 				result[word]++
-			} else {
-				result[word] = 1
+				word = ""
 			}
-			word = ""
 		}
 	}
 	return result
