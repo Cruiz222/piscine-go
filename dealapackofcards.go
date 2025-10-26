@@ -1,60 +1,59 @@
 package piscine
 
+import "github.com/01-edu/z01"
+
 func DealAPackOfCards(deck []int) {
 	// Player 1
-	writeString("Player 1: ")
-	writeNumber(deck[0])
-	writeString(", ")
-	writeNumber(deck[1])
-	writeString(", ")
-	writeNumber(deck[2])
-	writeString("\n")
+	printString("Player 1: ")
+	printNumber(deck[0])
+	printString(", ")
+	printNumber(deck[1])
+	printString(", ")
+	printNumber(deck[2])
+	z01.PrintRune('\n')
 
 	// Player 2
-	writeString("Player 2: ")
-	writeNumber(deck[3])
-	writeString(", ")
-	writeNumber(deck[4])
-	writeString(", ")
-	writeNumber(deck[5])
-	writeString("\n")
+	printString("Player 2: ")
+	printNumber(deck[3])
+	printString(", ")
+	printNumber(deck[4])
+	printString(", ")
+	printNumber(deck[5])
+	z01.PrintRune('\n')
 
 	// Player 3
-	writeString("Player 3: ")
-	writeNumber(deck[6])
-	writeString(", ")
-	writeNumber(deck[7])
-	writeString(", ")
-	writeNumber(deck[8])
-	writeString("\n")
+	printString("Player 3: ")
+	printNumber(deck[6])
+	printString(", ")
+	printNumber(deck[7])
+	printString(", ")
+	printNumber(deck[8])
+	z01.PrintRune('\n')
 
 	// Player 4
-	writeString("Player 4: ")
-	writeNumber(deck[9])
-	writeString(", ")
-	writeNumber(deck[10])
-	writeString(", ")
-	writeNumber(deck[11])
-	writeString("\n")
+	printString("Player 4: ")
+	printNumber(deck[9])
+	printString(", ")
+	printNumber(deck[10])
+	printString(", ")
+	printNumber(deck[11])
+	z01.PrintRune('\n')
 }
 
-func writeNumber(n int) {
+func printString(s string) {
+	for _, r := range s {
+		z01.PrintRune(r)
+	}
+}
+
+func printNumber(n int) {
 	if n < 0 {
-		writeByte('-')
+		z01.PrintRune('-')
 		n = -n
 	}
 
 	if n >= 10 {
-		writeNumber(n / 10)
+		printNumber(n / 10)
 	}
-	writeByte(byte('0' + n%10))
+	z01.PrintRune(rune('0' + n%10))
 }
-
-func writeString(s string) {
-	for i := 0; i < len(s); i++ {
-		writeByte(s[i])
-	}
-}
-
-//go:linkname writeByte runtime.writeByte
-func writeByte(b byte)
