@@ -1,24 +1,29 @@
 package piscine
 
 func ShoppingSummaryCounter(str string) map[string]int {
-	result := make(map[string]int)
-	word := ""
-	for i := 0; i <= len(str); i++ {
-		var char byte
-		if i < len(str) {
-			char = str[i]
-		} else {
-			char = ' ' // force final word processing
-		}
+	itemCount := make(map[string]int)
+	items := split(str, " ")
 
-		if char != ' ' {
-			word += string(char)
-		} else {
-			if word != "" {
-				result[word]++
-				word = ""
+	for _, item := range items {
+		itemCount[item]++
+	}
+
+	return itemCount
+}
+
+func split(str string, delimiter string) []string {
+	var result []string
+	start := 0
+	for i := 0; i < len(str); i++ {
+		if str[i:i+1] == delimiter {
+			if i > start {
+				result = append(result, str[start:i])
 			}
+			start = i + 1
 		}
+	}
+	if len(str) > start {
+		result = append(result, str[start:])
 	}
 	return result
 }
