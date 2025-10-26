@@ -3,19 +3,23 @@ package piscine
 func ShoppingSummaryCounter(str string) map[string]int {
 	summary := make(map[string]int)
 
-	item := ""
-	for _, char := range str {
-		if char == ' ' {
-			if item != "" {
-				summary[item]++
-				item = ""
+	start := -1
+	for i, char := range str {
+		if char != ' ' {
+			if start == -1 {
+				start = i
 			}
 		} else {
-			item += string(char)
+			if start != -1 {
+				item := str[start:i]
+				summary[item]++
+				start = -1
+			}
 		}
 	}
 
-	if item != "" {
+	if start != -1 {
+		item := str[start:]
 		summary[item]++
 	}
 
