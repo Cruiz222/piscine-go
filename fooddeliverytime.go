@@ -17,6 +17,6 @@ func FoodDeliveryTime(order string) int {
 		return item.preptime
 	}
 
-	// Return -1 for items not found (error case)
-	return -1
+	// Return 404 for items not found
+	return 404
 }
