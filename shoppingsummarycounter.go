@@ -5,7 +5,9 @@ func ShoppingSummaryCounter(str string) map[string]int {
 	items := split(str, " ")
 
 	for _, item := range items {
-		itemCount[item]++
+		if item != "" {
+			itemCount[item]++
+		}
 	}
 
 	return itemCount
