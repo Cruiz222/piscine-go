@@ -1,47 +1,60 @@
 package piscine
 
 func DealAPackOfCards(deck []int) {
-	cardsPerPlayer := 3
-	result := ""
-	for i := 0; i < 4; i++ {
-		start := i * cardsPerPlayer
-		if i > 0 {
-			result += "\n"
-		}
-		result += "Player " + itoa(i+1) + ": " + itoa(deck[start]) + ", " + itoa(deck[start+1]) + ", " + itoa(deck[start+2])
-	}
-	output(result)
+	// Player 1
+	writeString("Player 1: ")
+	writeNumber(deck[0])
+	writeString(", ")
+	writeNumber(deck[1])
+	writeString(", ")
+	writeNumber(deck[2])
+	writeString("\n")
+
+	// Player 2
+	writeString("Player 2: ")
+	writeNumber(deck[3])
+	writeString(", ")
+	writeNumber(deck[4])
+	writeString(", ")
+	writeNumber(deck[5])
+	writeString("\n")
+
+	// Player 3
+	writeString("Player 3: ")
+	writeNumber(deck[6])
+	writeString(", ")
+	writeNumber(deck[7])
+	writeString(", ")
+	writeNumber(deck[8])
+	writeString("\n")
+
+	// Player 4
+	writeString("Player 4: ")
+	writeNumber(deck[9])
+	writeString(", ")
+	writeNumber(deck[10])
+	writeString(", ")
+	writeNumber(deck[11])
+	writeString("\n")
 }
 
-func itoa(n int) string {
-	if n == 0 {
-		return "0"
-	}
-
-	negative := false
+func writeNumber(n int) {
 	if n < 0 {
-		negative = true
+		writeByte('-')
 		n = -n
 	}
 
-	digits := []byte{}
-	for n > 0 {
-		digit := n % 10
-		digits = append([]byte{byte('0' + digit)}, digits...)
-		n /= 10
+	if n >= 10 {
+		writeNumber(n / 10)
 	}
-
-	if negative {
-		digits = append([]byte{'-'}, digits...)
-	}
-
-	return string(digits)
+	writeByte(byte('0' + n%10))
 }
 
-func output(s string) {
+func writeString(s string) {
 	for i := 0; i < len(s); i++ {
 		writeByte(s[i])
 	}
 }
 
-func writeByte(byte)
+//go:linkname writeByte runtime.writeByte
+func writeByte(b byte)
