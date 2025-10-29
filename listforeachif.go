@@ -1,7 +1,5 @@
 package piscine
 
-import "fmt"
-
 type NodeL struct {
 	Data interface{}
 	Next *NodeL
@@ -38,10 +36,6 @@ func IsAlNode(node *NodeL) bool {
 	default:
 		return true
 	}
-}
-
-func PrintElem(node *NodeL) {
-	fmt.Println(node.Data)
 }
 
 func StringToInt(node *NodeL) {
